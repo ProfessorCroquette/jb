@@ -19,6 +19,7 @@
         <li><a href="#home">Home</a></li>
         <li><a href="#about">Tentang</a></li>
         <li><a href="#visi-misi">Visi &amp; Misi</a></li>
+        <li><a href="#ekstrakulikuler">Ekstrakulikuler</a></li>
         <li><a href="#contact">Kontak</a></li>
         <li><a href="#location">Lokasi</a></li>
       </ul>
@@ -56,30 +57,21 @@
     <!-- PHOTO SLIDESHOW -->
     <section class="photo-slides" aria-label="Galeri foto sekolah">
       <div class="slideshow" id="slideshow">
-        <button class="slide-btn prev" aria-label="Foto sebelumnya">&#10094;</button>
-
         <div class="slides">
           <img src="images/5.jpeg" alt="Kegiatan belajar di kelas" class="slide active">
           <img src="images/2.jpeg" alt="Kegiatan ekstrakurikuler" class="slide">
           <img src="images/8.jpeg" alt="Gedung sekolah" class="slide">
           <img src="images/4.jpeg" alt="Praktikum sains" class="slide">
         </div>
-
-        <button class="slide-btn next" aria-label="Foto berikutnya">&#10095;</button>
-
-        <div class="dots" id="dots"></div>
       </div>
     </section>
 
     <!-- ABOUT -->
     <section id="about" class="about">
-      <div class="about__container">
-        <div class="about__image">
-          <img src="images/7.jpeg" alt="Gedung SMPIT Bina Castrena Insani">
-          <div class="about__image-accent"></div>
-        </div>
+      <article class="fade-card">
+        <img src="images/7.jpeg" alt="Gedung SMPIT Bina Castrena Insani">
 
-        <div class="about__content">
+        <div class="fade-card__text">
           <span class="section-label">Tentang Kami</span>
           <h2 class="about__title">Mendidik Generasi Qur'ani dan Berwawasan Global</h2>
 
@@ -104,7 +96,7 @@
 
           <a href="#visi-misi" class="btn btn--primary about__cta">Pelajari Visinya</a>
         </div>
-      </div>
+      </article>
     </section>
 
     <!-- VISI & MISI -->
@@ -141,6 +133,47 @@
       </div>
     </section>
 
+    <!-- EKSTRAKULIKULER -->
+    <section id="ekstrakulikuler" class="section">
+      <div class="section__container">
+        <h2 class="section__title">Ekstrakulikuler</h2>
+
+        <div class="extra">
+          <article class="activity-card">
+            <img src="images/a.jpeg" alt="English Club" class="activity-card__image">
+            <div class="activity-card__content">
+              <h3>English Club</h3>
+              <p>Melatih kemampuan berbicara dan berdiskusi dalam bahasa Inggris dengan percaya diri.</p>
+            </div>
+          </article>
+
+          <article class="activity-card">
+            <img src="images/b.jpeg" alt="Multimedia" class="activity-card__image">
+            <div class="activity-card__content">
+              <h3>Multimedia</h3>
+              <p>Mengeksplorasi dunia media digital, desain, dan ekspresi kreatif siswa.</p>
+            </div>
+          </article>
+
+          <article class="activity-card">
+            <img src="images/c.jpeg" alt="Public Speaking" class="activity-card__image">
+            <div class="activity-card__content">
+              <h3>Public Speaking</h3>
+              <p>Mempelajari seni komunikasi efektif, pidato, dan presentasi di depan umum.</p>
+            </div>
+          </article>
+
+          <article class="activity-card">
+            <img src="images/d.jpeg" alt="Math Club" class="activity-card__image">
+            <div class="activity-card__content">
+              <h3>Math Club</h3>
+              <p>Mengasah logika dan pemecahan masalah melalui eksplorasi matematika yang menyenangkan.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- CONTACT -->
     <section id="contact" class="section section--alt">
       <div class="section__container">
@@ -149,8 +182,7 @@
         <div class="contact__grid">
           <div class="contact__card">
             <h3>Telepon / WhatsApp</h3>
-            <a href="https://wa.me/6283176065467">+62 831-7606-5467 (Isma)</a>
-            <a href="https://wa.me/6289530947681">+62 895-3094-7681 (Nurul)</a>
+            <a href="https://wa.me/628112255770">+62 811-2255-770 (Mr. Hairul Azmi)</a>
           </div>
 
           <div class="contact__card">
@@ -160,7 +192,7 @@
 
           <div class="contact__card">
             <h3>Instagram</h3>
-            <a href="https://instagram.com/smpitbci_islamicschool" target="_blank" rel="noopener">@smpitbci_islamicscholl</a>
+            <a href="https://instagram.com/smpitbci_islamicschool" target="_blank" rel="noopener">@smpitbci_islamicschool</a>
           </div>
         </div>
       </div>
@@ -188,6 +220,6 @@
     <p>&copy; 2026 SMPIT Bina Castrena Insani. Semua hak dilindungi.</p>
   </footer>
 
-  <script src="script.ts" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

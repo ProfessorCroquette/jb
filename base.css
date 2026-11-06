@@ -1,20 +1,19 @@
 /* ==========================================================
    SMPIT Bina Castrena Insani
-   Tokens and reset. Palette: white, blue, gold
-   (Fonts are loaded from index.html)
+   Classic academic style. Palette: white, blue, gold
+   Type: Lora (headings) + Poppins (body)
    ========================================================== */
-
 :root {
   /* White */
   --color-white: #ffffff;
-  --color-white-soft: #f7f9fd;
+  --color-white-soft: #f6f8fc;
 
   /* Blue */
   --color-blue-900: #12275c;
   --color-blue-800: #1b3a7a;
   --color-blue-700: #25539a;
   --color-blue-500: #3b7bd4;
-  --color-blue-200: #c9dbf5;
+  --color-blue-200: #d3e0f4;
   --color-blue-100: #eaf1fc;
 
   /* Gold */
@@ -25,40 +24,33 @@
   --color-gold-100: #fdf6dc;
 
   /* Semantic */
-  --color-primary: var(--color-blue-700);
-  --color-accent: var(--color-gold-500);
   --color-bg: var(--color-white);
-  --color-text: var(--color-blue-900);
+  --color-text: #26334f;
   --color-text-muted: #5a6a8c;
-  --color-heading: var(--color-blue-800);
+  --color-heading: var(--color-blue-900);
   --color-link: var(--color-blue-700);
-  --color-border: var(--color-blue-200);
+  --color-border: #d9e2f1;
 
   /* Gradients */
-  --gradient-blue: linear-gradient(160deg, var(--color-blue-900) 0%, var(--color-blue-700) 60%, var(--color-blue-500) 100%);
-  --gradient-gold: linear-gradient(135deg, var(--color-gold-400) 0%, var(--color-gold-500) 50%, var(--color-gold-700) 100%);
-  --gradient-white-blue: linear-gradient(180deg, var(--color-white) 0%, var(--color-blue-100) 100%);
+  --gradient-gold: linear-gradient(135deg, var(--color-gold-400) 0%, var(--color-gold-500) 55%, var(--color-gold-700) 100%);
 
   /* Typography */
-  --font-heading: "Oswald", "Arial Narrow", Impact, sans-serif;
+  --font-heading: "Lora", Georgia, "Times New Roman", serif;
   --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Lora", Georgia, serif;
 
-  --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-base: 1rem;
   --fs-md: 1.125rem;
   --fs-lg: 1.5rem;
-  --fs-xl: 2rem;
-  --fs-2xl: clamp(2rem, 5vw, 3.25rem);
+  --fs-xl: clamp(1.9rem, 4vw, 2.6rem);
 
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
   --fw-bold: 700;
 
-  --lh-tight: 1.15;
-  --lh-base: 1.6;
+  --lh-tight: 1.2;
+  --lh-base: 1.75;
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -68,19 +60,16 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
   --space-7: 3rem;
-  --space-8: 4rem;
+  --space-8: 5.5rem;
 
-  /* Shape and depth */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-pill: 999px;
-  --shadow-sm: 0 1px 3px rgba(18, 39, 92, 0.15);
-  --shadow-md: 0 6px 18px rgba(18, 39, 92, 0.2);
+  /* Shape and depth: square and flat */
+  --radius: 2px;
+  --shadow-sm: 0 1px 2px rgba(18, 39, 92, 0.06);
+  --shadow-md: 0 12px 28px rgba(18, 39, 92, 0.14);
 
   /* Layout */
-  --container: 1100px;
-  --header-h: 80px;
+  --container: 1120px;
+  --header-h: 78px;
   --transition: 0.25s ease;
 
   color-scheme: light;
@@ -109,6 +98,7 @@ body {
   min-height: 100vh;
   font-family: var(--font-body);
   font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
   line-height: var(--lh-base);
   color: var(--color-text);
   background: var(--color-bg);
@@ -120,51 +110,825 @@ input, button, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; }
 a { color: var(--color-link); text-decoration: none; }
 ul, ol { list-style: none; }
-table { border-collapse: collapse; border-spacing: 0; }
 p, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
 
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
   font-weight: var(--fw-bold);
   line-height: var(--lh-tight);
-  text-transform: uppercase;
   color: var(--color-heading);
 }
 
-:focus-visible { outline: 3px solid var(--color-gold-500); outline-offset: 2px; }
+/* large titles are set in regular weight, like a university publication */
+h1, h2 {
+  font-weight: var(--fw-regular);
+  letter-spacing: -0.01em;
+}
+
+:focus-visible { outline: 3px solid var(--color-gold-500); outline-offset: 3px; }
 [hidden] { display: none !important; }
 
-.site-header{
-    position: sticky;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: var(--header-h);
-    padding: 0 5%;
-    background: var(--color-white);
-    border-bottom: 3px solid var(--color-gold-500);
-    box-shadow: var(--shadow-sm);
+
+/* ================= Buttons ================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.85rem 1.75rem;
+  font-size: 0.8rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.btn--primary {
+  background: var(--color-blue-900);
+  color: var(--color-white);
+  border: 2px solid var(--color-blue-900);
+}
+.btn--primary:hover {
+  background: var(--color-blue-700);
+  border-color: var(--color-blue-700);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--color-white);
+  border: 2px solid rgba(255, 255, 255, 0.75);
+}
+.btn--outline:hover {
+  background: var(--color-white);
+  border-color: var(--color-white);
+  color: var(--color-blue-900);
+}
+
+/* Blue buttons vanish on dark blue, so they turn gold there */
+.hero .btn--primary,
+.fade-card .btn--primary {
+  background: var(--color-gold-500);
+  border-color: var(--color-gold-500);
+  color: var(--color-blue-900);
+}
+.hero .btn--primary:hover,
+.fade-card .btn--primary:hover {
+  background: var(--color-gold-400);
+  border-color: var(--color-gold-400);
+}
+
+
+/* ================= Header ================= */
+.site-header {
+  position: sticky;
+  z-index: 100;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-h);
+  padding: 0 max(var(--space-5), calc((100% - var(--container)) / 2));
+  background: var(--color-white);
+  border-top: 6px solid var(--color-blue-900);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .logo {
   display: flex;
   align-items: center;
-  padding: var(--space-2); 
+  padding: var(--space-2) 0;
 }
 .logo img {
-  height: 60px;
+  height: 52px;
   width: auto;
 }
 
-.site-nav ul{
-    display: flex;
-    gap: var(--space-5);
-    align-items: center;
+.site-nav ul {
+  display: flex;
+  gap: var(--space-6);
+  align-items: center;
 }
 
-.site-nav a{
+.site-nav a {
+  display: block;
+  padding: var(--space-2) 0;
+  font-size: 0.78rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-blue-900);
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.site-nav a:hover {
+  color: var(--color-blue-700);
+  border-bottom-color: var(--color-gold-500);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+
+/* ================= Hero ================= */
+.hero {
+  position: relative;
+  min-height: 60vh;
+  display: flex;
+  margin: var(--space-6) auto;
+  align-items: center;
+  width: 94%;
+  max-width: 200vh;
+  justify-content: flex-start;
+  padding: 4rem 5%;
+  background: url("images/1.png") center / cover no-repeat;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(18, 39, 92, 0.9) 0%,
+    rgba(18, 39, 92, 0.5) 50%,
+    rgba(0, 0, 0, 0.5) 100%
+  );
+  z-index: 1;
+}
+
+.hero__container {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  color: var(--color-white-soft);
+}
+
+.hero__subtitle {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  color: var(--color-gold-400);
+}
+
+.hero__title {
+  margin-bottom: var(--space-4);
+  font-size: 2.4rem;
+  line-height: 1.15;
+  color: var(--color-white);
+}
+
+.hero__desc {
+  margin-bottom: var(--space-6);
+  font-size: var(--fs-md);
+  color: var(--color-white);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+
+/* ================= Slideshow (front / behind carousel) ================= */
+.photo-slides {
+  padding: var(--space-8) var(--space-5);
+  background: var(--color-white-soft);
+  border-block: 1px solid var(--color-border);
+}
+
+.slideshow {
+  --slide-w: 60%;
+  --slide-shift: 58%;
+
+  position: relative;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-block: var(--space-4);
+  overflow: hidden;
+}
+
+.slides {
+  position: relative;
+  aspect-ratio: 21 / 9;
+}
+
+.slide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--slide-w);
+  height: 100%;
+  object-fit: cover;
+  border: 4px solid var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+
+  opacity: 0;
+  z-index: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  transition: transform 0.6s ease, opacity 0.6s ease, filter 0.6s ease;
+}
+
+.slide.prev {
+  opacity: 1;
+  z-index: 1;
+  filter: brightness(0.6) saturate(0.85);
+  transform: translate(calc(-50% - var(--slide-shift)), -50%) scale(0.78);
+}
+
+.slide.next {
+  opacity: 1;
+  z-index: 1;
+  filter: brightness(0.6) saturate(0.85);
+  transform: translate(calc(-50% + var(--slide-shift)), -50%) scale(0.78);
+}
+
+.slide.active {
+  opacity: 1;
+  z-index: 2;
+  cursor: default;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+
+/* ================= About (fade card) ================= */
+.about {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-5);
+}
+
+.fade-card {
+  --card-bg: var(--color-blue-900);
+
+  position: relative;
+  min-height: 460px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background-color: var(--card-bg);
+  color: var(--color-white);
+}
+
+.fade-card > img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fade-card__text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-4);
+  min-height: 460px;
+  padding: var(--space-7);
+  background: linear-gradient(
+    to right,
+    var(--card-bg) 0%,
+    var(--card-bg) 45%,
+    transparent 80%
+  );
+}
+
+.fade-card__text > * { max-width: 50%; }
+
+.fade-card h2 {
+  font-size: var(--fs-xl);
+  color: var(--color-white);
+}
+
+.section-label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-gold-400);
+}
+
+.about__desc {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.about__list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.about__list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+}
+
+.about__list svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--color-gold-400);
+}
+
+/* Optional flip: add class "fade-card--reverse" */
+.fade-card--reverse > img { right: auto; left: 0; }
+.fade-card--reverse .fade-card__text {
+  align-items: flex-end;
+  text-align: right;
+  background: linear-gradient(to left, var(--card-bg) 0%, var(--card-bg) 45%, transparent 80%);
+}
+
+
+/* ================= Generic sections ================= */
+.section {
+  padding: var(--space-8) var(--space-5);
+}
+
+.section--alt {
+  background: var(--color-white-soft);
+  border-block: 1px solid var(--color-border);
+}
+
+.section__container {
+  max-width: var(--container);
+  margin-inline: auto;
+}
+
+/* left-aligned title over a hairline, with a short gold segment */
+.section__title {
+  position: relative;
+  margin-bottom: var(--space-7);
+  padding-bottom: var(--space-4);
+  text-align: left;
+  font-size: var(--fs-xl);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section__title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 72px;
+  height: 3px;
+  background: var(--color-gold-500);
+}
+
+
+/* ================= Visi & Misi ================= */
+.vm__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.vm__card {
+  padding: var(--space-7);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-blue-900);
+  border-radius: var(--radius);
+}
+
+.vm__card h3 {
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-lg);
+}
+
+/* Visi is the anchor card: solid blue */
+.vm__card--visi {
+  background: var(--color-blue-900);
+  border-color: var(--color-blue-900);
+  border-top-color: var(--color-gold-500);
+}
+.vm__card--visi h3 { color: var(--color-gold-400); }
+.vm__card--visi p  { color: rgba(255, 255, 255, 0.88); }
+
+.juara {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.juara li {
+  padding: var(--space-1) var(--space-4);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius);
+}
+
+.misi__list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.misi__list li {
+  position: relative;
+  padding-left: var(--space-5);
+}
+
+.misi__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 8px;
+  height: 2px;
+  background: var(--color-gold-500);
+}
+
+
+/* ================= Contact ================= */
+.contact__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-6);
+}
+
+.contact__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-5) 0 0;
+  border-top: 2px solid var(--color-blue-900);
+}
+
+.contact__card h3 {
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-md);
+}
+
+.contact__card a {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  overflow-wrap: anywhere;
+}
+
+.contact__card a:hover {
+  color: var(--color-gold-700);
+  text-decoration: underline;
+}
+
+
+/* ================= Location ================= */
+.location__address {
+  margin: calc(var(--space-5) * -1) 0 var(--space-6);
+  color: var(--color-text-muted);
+}
+
+.location__map {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.location__map iframe {
+  display: block;
+  width: 100%;
+  height: 420px;
+  border: 0;
+}
+
+
+/* ================= Footer ================= */
+.site-footer {
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--color-blue-200);
+  background: var(--color-blue-900);
+  border-top: 4px solid var(--color-gold-500);
+}
+
+/* ================= ACTIVITY CARD ================= */
+.extra {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.activity-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-blue-900);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition),
+              border-color var(--transition);
+  min-height: auto;
+  aspect-ratio: 4 / 5;
+}
+
+/* Image becomes the hover stage */
+.activity-card .activity-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform;
+}
+
+.activity-card:hover .activity-card__image {
+  transform: scale(1.06);
+}
+
+/* Text block anchored to the bottom of the card.
+   Using a flex column + gap so h3 and p never collide,
+   regardless of how many lines the paragraph wraps to. */
+.activity-card__content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-4) var(--space-5);
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+/* Reset old absolute rules; let the container handle layout */
+.activity-card h3,
+.activity-card p {
+  position: static;
+  margin: 0;
+  padding: 0;
+  color: var(--color-white);
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.activity-card h3 {
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  color: var(--color-gold-400);
+}
+
+.activity-card p {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Dark blue overlay layer */
+.activity-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(18, 39, 92, 0.96) 0%,
+    rgba(18, 39, 92, 0.85) 35%,
+    rgba(18, 39, 92, 0.2) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.activity-card:hover::after {
+  opacity: 1;
+}
+
+.activity-card:hover .activity-card__content {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Gold accent on the frame when hovered */
+.activity-card:hover {
+  border-color: var(--color-gold-500);
+  border-top-color: var(--color-gold-500);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+/* ================= Mobile ================= */
+@media (max-width: 768px) {
+  :root { --space-8: 3.5rem; }
+
+  /* Header: logo left, hamburger right */
+  .site-header {
+    padding: 0 var(--space-4);
+  }
+
+  .logo img { height: 44px; }
+
+  .menu-toggle {
     display: flex;
-    white-space: nowrap;
-    padding: var(--space-2) var(--space-1);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .menu-toggle span {
+    width: 24px;
+    height: 2px;
+    background: var(--color-blue-900);
+    transition: transform var(--transition), opacity var(--transition);
+  }
+
+  .menu-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle.active span:nth-child(2) { opacity: 0; }
+  .menu-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Dropdown menu under the header */
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    background: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    transition: max-height 0.3s ease, visibility 0.3s;
+  }
+
+  .site-nav.active {
+    max-height: 400px;
+    visibility: visible;
+  }
+
+  .site-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .site-nav a {
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 0;
+    padding-block: 3rem;
+  }
+
+  .hero__title { font-size: 1.9rem; }
+  .hero__desc { font-size: var(--fs-base); }
+
+  /* Slideshow */
+  .photo-slides { padding-inline: var(--space-4); }
+  .slideshow { --slide-w: 72%; --slide-shift: 52%; }
+  .slides { aspect-ratio: 4 / 3; }
+
+  /* About: image on top, text below */
+  .about { padding-inline: var(--space-4); }
+
+  .fade-card > img {
+    position: static;
+    width: 100%;
+    height: 220px;
+  }
+
+  .fade-card__text,
+  .fade-card--reverse .fade-card__text {
+    min-height: 0;
+    align-items: flex-start;
+    text-align: left;
+    background: none;
+    padding: var(--space-5);
+  }
+
+  .fade-card__text > * { max-width: 100%; }
+
+  /* Sections */
+  .section { padding-inline: var(--space-4); }
+  .vm__grid { grid-template-columns: 1fr; }
+  .vm__card { padding: var(--space-5); }
+  .location__map iframe { height: 300px; }
+}
+
+  /* ================= Mobile Activity Card ================= */
+@media (max-width: 768px) {
+  .activity-card {
+    /* Remove the fixed portrait ratio on mobile so it can fit text below */
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-white);
+  }
+
+  .activity-card .activity-card__image {
+    /* Keep the image looking good on mobile */
+    height: 250px;
+    border-bottom: 2px solid var(--color-blue-900);
+  }
+
+  /* Content sits in normal flow below the image */
+  .activity-card__content {
+    position: static;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    padding: 0;
+    gap: var(--space-2);
+  }
+
+  /* Style the title and text for the mobile "card" look */
+  .activity-card h3 {
+    padding: var(--space-4) var(--space-4) 0;
+    font-size: var(--fs-md);
+    color: var(--color-blue-900);
+  }
+
+  .activity-card p {
+    padding: 0 var(--space-4) var(--space-4);
+    color: var(--color-text-muted);
+  }
+
+  /* Hide the dark gradient overlay on mobile */
+  .activity-card::after {
+    display: none;
+  }
+
+  /* Remove hover effects on mobile */
+  .activity-card:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+    border-color: var(--color-border);
+    border-top-color: var(--color-blue-900);
+  }
+
+  .activity-card:hover .activity-card__image {
+    transform: none;
+  }
+}
+
+/* ==========================================================
+   PREVENT COPYING & PASTING (Text Selection & Image Drag)
+   ========================================================== */
+
+/* Disables text selection highlighting across the whole page */
+body {
+  -webkit-user-select: none; /* Safari */
+  -ms-user-select: none;     /* IE 10 and IE 11 */
+  user-select: none;         /* Standard syntax */
+}
+
+/* Allows text selection ONLY in input fields or textareas (if you add forms later) */
+input, textarea {
+  -webkit-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* Prevents users from dragging and saving images */
+img {
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  pointer-events: none; /* Optional: stops right-click menu on images */
+}
+
+/* Re-enable pointer events for links inside cards so they still work */
+a img,
+.activity-card img,
+.hero img {
+  pointer-events: auto;
+}
+
+/* Slideshow slides must receive clicks for navigation */
+.slide {
+  pointer-events: auto;
 }
