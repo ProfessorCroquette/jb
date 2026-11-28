@@ -486,6 +486,43 @@ h1, h2 {
 }
 
 
+/* ================= Canva Embed ================= */
+.canva-embed {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 */
+  overflow: hidden;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-blue-900);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+
+.canva-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.canva-embed__credit {
+  margin-top: var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.canva-embed__credit a {
+  font-weight: var(--fw-medium);
+}
+
+.canva-embed__credit a:hover {
+  color: var(--color-gold-700);
+  text-decoration: underline;
+}
+
+
 /* ================= Visi & Misi ================= */
 .vm__grid {
   display: grid;
