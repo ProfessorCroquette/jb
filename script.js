@@ -16,7 +16,7 @@ siteNav.querySelectorAll("a").forEach((link) => {
   });
 });
 
-// ===== Photo slideshow (front / behind carousel) =====
+// ===== Photo slideshow
 const slides = Array.from(document.querySelectorAll("#slideshow .slide"));
 const slideshow = document.getElementById("slideshow");
 const slideDelay = 4000;
@@ -51,7 +51,6 @@ function startSlides() {
 }
 
 if (slides.length >= 3) {
-  // Click a side image to bring it to the front
   slides.forEach((slide, i) => {
     slide.addEventListener("click", () => {
       if (i !== current) {
@@ -61,7 +60,6 @@ if (slides.length >= 3) {
     });
   });
 
-  // Pause while the mouse is over the slideshow
   slideshow.addEventListener("mouseenter", stopSlides);
   slideshow.addEventListener("mouseleave", startSlides);
 

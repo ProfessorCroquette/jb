@@ -1,29 +1,18 @@
-/* ==========================================================
-   SMPIT Bina Castrena Insani
-   Classic academic style. Palette: white, blue, gold
-   Type: Lora (headings) + Poppins (body)
-   ========================================================== */
+
 :root {
-  /* White */
   --color-white: #ffffff;
   --color-white-soft: #f6f8fc;
-
-  /* Blue */
   --color-blue-900: #12275c;
   --color-blue-800: #1b3a7a;
   --color-blue-700: #25539a;
   --color-blue-500: #3b7bd4;
   --color-blue-200: #d3e0f4;
   --color-blue-100: #eaf1fc;
-
-  /* Gold */
   --color-gold-700: #a87a0c;
   --color-gold-500: #d4a017;
   --color-gold-400: #e6b62e;
   --color-gold-200: #f6e3a6;
   --color-gold-100: #fdf6dc;
-
-  /* Semantic */
   --color-bg: var(--color-white);
   --color-text: #26334f;
   --color-text-muted: #5a6a8c;
@@ -31,10 +20,10 @@
   --color-link: var(--color-blue-700);
   --color-border: #d9e2f1;
 
-  /* Gradients */
+  
   --gradient-gold: linear-gradient(135deg, var(--color-gold-400) 0%, var(--color-gold-500) 55%, var(--color-gold-700) 100%);
 
-  /* Typography */
+  
   --font-heading: "Lora", Georgia, "Times New Roman", serif;
   --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
@@ -52,7 +41,7 @@
   --lh-tight: 1.2;
   --lh-base: 1.75;
 
-  /* Spacing */
+  
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -62,12 +51,12 @@
   --space-7: 3rem;
   --space-8: 5.5rem;
 
-  /* Shape and depth: square and flat */
+  
   --radius: 2px;
   --shadow-sm: 0 1px 2px rgba(18, 39, 92, 0.06);
   --shadow-md: 0 12px 28px rgba(18, 39, 92, 0.14);
 
-  /* Layout */
+  
   --container: 1120px;
   --header-h: 78px;
   --transition: 0.25s ease;
@@ -75,7 +64,7 @@
   color-scheme: light;
 }
 
-/* ================= Reset ================= */
+
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
 
@@ -119,7 +108,7 @@ h1, h2, h3, h4 {
   color: var(--color-heading);
 }
 
-/* large titles are set in regular weight, like a university publication */
+
 h1, h2 {
   font-weight: var(--fw-regular);
   letter-spacing: -0.01em;
@@ -129,7 +118,7 @@ h1, h2 {
 [hidden] { display: none !important; }
 
 
-/* ================= Buttons ================= */
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -164,7 +153,7 @@ h1, h2 {
   color: var(--color-blue-900);
 }
 
-/* Blue buttons vanish on dark blue, so they turn gold there */
+
 .hero .btn--primary,
 .fade-card .btn--primary {
   background: var(--color-gold-500);
@@ -178,7 +167,7 @@ h1, h2 {
 }
 
 
-/* ================= Header ================= */
+
 .site-header {
   position: sticky;
   z-index: 100;
@@ -232,7 +221,7 @@ h1, h2 {
 }
 
 
-/* ================= Hero ================= */
+
 .hero {
   position: relative;
   min-height: 60vh;
@@ -297,7 +286,7 @@ h1, h2 {
 }
 
 
-/* ================= Slideshow (front / behind carousel) ================= */
+
 .photo-slides {
   padding: var(--space-8) var(--space-5);
   background: var(--color-white-soft);
@@ -360,7 +349,7 @@ h1, h2 {
 }
 
 
-/* ================= About (fade card) ================= */
+
 .about {
   max-width: var(--container);
   margin-inline: auto;
@@ -441,7 +430,7 @@ h1, h2 {
   color: var(--color-gold-400);
 }
 
-/* Optional flip: add class "fade-card--reverse" */
+
 .fade-card--reverse > img { right: auto; left: 0; }
 .fade-card--reverse .fade-card__text {
   align-items: flex-end;
@@ -450,7 +439,7 @@ h1, h2 {
 }
 
 
-/* ================= Generic sections ================= */
+
 .section {
   padding: var(--space-8) var(--space-5);
 }
@@ -465,7 +454,7 @@ h1, h2 {
   margin-inline: auto;
 }
 
-/* left-aligned title over a hairline, with a short gold segment */
+
 .section__title {
   position: relative;
   margin-bottom: var(--space-7);
@@ -486,11 +475,11 @@ h1, h2 {
 }
 
 
-/* ================= Canva Embed ================= */
+
 .canva-embed {
   position: relative;
   width: 100%;
-  padding-top: 56.25%; /* 16:9 */
+  padding-top: 56.25%; 
   overflow: hidden;
   background: var(--color-white);
   border: 1px solid var(--color-border);
@@ -523,7 +512,7 @@ h1, h2 {
 }
 
 
-/* ================= Visi & Misi ================= */
+
 .vm__grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -544,7 +533,7 @@ h1, h2 {
   font-size: var(--fs-lg);
 }
 
-/* Visi is the anchor card: solid blue */
+
 .vm__card--visi {
   background: var(--color-blue-900);
   border-color: var(--color-blue-900);
@@ -590,7 +579,7 @@ h1, h2 {
 }
 
 
-/* ================= Contact ================= */
+
 .contact__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -623,7 +612,7 @@ h1, h2 {
 }
 
 
-/* ================= Location ================= */
+
 .location__address {
   margin: calc(var(--space-5) * -1) 0 var(--space-6);
   color: var(--color-text-muted);
@@ -643,7 +632,7 @@ h1, h2 {
 }
 
 
-/* ================= Footer ================= */
+
 .site-footer {
   padding: var(--space-6) var(--space-5);
   text-align: center;
@@ -653,7 +642,7 @@ h1, h2 {
   border-top: 4px solid var(--color-gold-500);
 }
 
-/* ================= ACTIVITY CARD ================= */
+
 .extra {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
@@ -675,7 +664,7 @@ h1, h2 {
   aspect-ratio: 4 / 5;
 }
 
-/* Image becomes the hover stage */
+
 .activity-card .activity-card__image {
   width: 100%;
   height: 100%;
@@ -689,9 +678,7 @@ h1, h2 {
   transform: scale(1.06);
 }
 
-/* Text block anchored to the bottom of the card.
-   Using a flex column + gap so h3 and p never collide,
-   regardless of how many lines the paragraph wraps to. */
+
 .activity-card__content {
   position: absolute;
   left: 0;
@@ -708,7 +695,7 @@ h1, h2 {
   transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
-/* Reset old absolute rules; let the container handle layout */
+
 .activity-card h3,
 .activity-card p {
   position: static;
@@ -735,7 +722,7 @@ h1, h2 {
   color: rgba(255, 255, 255, 0.9);
 }
 
-/* Dark blue overlay layer */
+
 .activity-card::after {
   content: "";
   position: absolute;
@@ -762,7 +749,7 @@ h1, h2 {
   pointer-events: auto;
 }
 
-/* Gold accent on the frame when hovered */
+
 .activity-card:hover {
   border-color: var(--color-gold-500);
   border-top-color: var(--color-gold-500);
@@ -770,11 +757,11 @@ h1, h2 {
   transform: translateY(-4px);
 }
 
-/* ================= Mobile ================= */
+
 @media (max-width: 768px) {
   :root { --space-8: 3.5rem; }
 
-  /* Header: logo left, hamburger right */
+  
   .site-header {
     padding: 0 var(--space-4);
   }
@@ -802,7 +789,7 @@ h1, h2 {
   .menu-toggle.active span:nth-child(2) { opacity: 0; }
   .menu-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-  /* Dropdown menu under the header */
+  
   .site-nav {
     position: absolute;
     top: 100%;
@@ -834,7 +821,7 @@ h1, h2 {
     border-bottom: 1px solid var(--color-border);
   }
 
-  /* Hero */
+  
   .hero {
     min-height: 0;
     padding-block: 3rem;
@@ -843,12 +830,12 @@ h1, h2 {
   .hero__title { font-size: 1.9rem; }
   .hero__desc { font-size: var(--fs-base); }
 
-  /* Slideshow */
+  
   .photo-slides { padding-inline: var(--space-4); }
   .slideshow { --slide-w: 72%; --slide-shift: 52%; }
   .slides { aspect-ratio: 4 / 3; }
 
-  /* About: image on top, text below */
+  
   .about { padding-inline: var(--space-4); }
 
   .fade-card > img {
@@ -868,17 +855,17 @@ h1, h2 {
 
   .fade-card__text > * { max-width: 100%; }
 
-  /* Sections */
+  
   .section { padding-inline: var(--space-4); }
   .vm__grid { grid-template-columns: 1fr; }
   .vm__card { padding: var(--space-5); }
   .location__map iframe { height: 300px; }
 }
 
-  /* ================= Mobile Activity Card ================= */
+  
 @media (max-width: 768px) {
   .activity-card {
-    /* Remove the fixed portrait ratio on mobile so it can fit text below */
+    
     aspect-ratio: auto;
     display: flex;
     flex-direction: column;
@@ -886,12 +873,12 @@ h1, h2 {
   }
 
   .activity-card .activity-card__image {
-    /* Keep the image looking good on mobile */
+    
     height: 250px;
     border-bottom: 2px solid var(--color-blue-900);
   }
 
-  /* Content sits in normal flow below the image */
+  
   .activity-card__content {
     position: static;
     opacity: 1;
@@ -901,7 +888,7 @@ h1, h2 {
     gap: var(--space-2);
   }
 
-  /* Style the title and text for the mobile "card" look */
+  
   .activity-card h3 {
     padding: var(--space-4) var(--space-4) 0;
     font-size: var(--fs-md);
@@ -913,12 +900,12 @@ h1, h2 {
     color: var(--color-text-muted);
   }
 
-  /* Hide the dark gradient overlay on mobile */
+  
   .activity-card::after {
     display: none;
   }
 
-  /* Remove hover effects on mobile */
+  
   .activity-card:hover {
     transform: none;
     box-shadow: var(--shadow-sm);
@@ -931,41 +918,39 @@ h1, h2 {
   }
 }
 
-/* ==========================================================
-   PREVENT COPYING & PASTING (Text Selection & Image Drag)
-   ========================================================== */
 
-/* Disables text selection highlighting across the whole page */
+
+
 body {
-  -webkit-user-select: none; /* Safari */
-  -ms-user-select: none;     /* IE 10 and IE 11 */
-  user-select: none;         /* Standard syntax */
+  -webkit-user-select: none; 
+  -ms-user-select: none;     
+  user-select: none;         
 }
 
-/* Allows text selection ONLY in input fields or textareas (if you add forms later) */
+
 input, textarea {
   -webkit-user-select: text;
   -ms-user-select: text;
   user-select: text;
 }
 
-/* Prevents users from dragging and saving images */
+
 img {
   -webkit-user-drag: none;
   -khtml-user-drag: none;
   -moz-user-drag: none;
   -o-user-drag: none;
-  pointer-events: none; /* Optional: stops right-click menu on images */
+  pointer-events: none; 
 }
 
-/* Re-enable pointer events for links inside cards so they still work */
+
 a img,
 .activity-card img,
 .hero img {
   pointer-events: auto;
 }
 
-/* Slideshow slides must receive clicks for navigation */
+
 .slide {
   pointer-events: auto;
 }
